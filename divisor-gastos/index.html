@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Divisor de gastos compartidos — Laboratorio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Divisor de gastos compartidos</h1>
+    <p>Dividí gastos en pareja o grupo. Sin cuentas, sin instalar nada: todo en el navegador y se comparte por enlace.</p>
+  </header>
+  <main>
+    <section id="peopleSection">
+      <h2>1. Personas</h2>
+      <div class="row">
+        <input id="personName" type="text" placeholder="Nombre" aria-label="Nombre de persona">
+        <button id="addPerson">Agregar</button>
+      </div>
+      <ul id="peopleList"></ul>
+      <p class="empty" id="peopleEmpty">Agregá al menos 2 personas para empezar.</p>
+    </section>
+
+    <section id="expenseSection">
+      <h2>2. Gastos</h2>
+      <div class="row">
+        <select id="payer" aria-label="Quién pagó"></select>
+        <input id="amount" type="number" step="0.01" min="0" placeholder="Monto" aria-label="Monto">
+      </div>
+      <div class="row">
+        <input id="desc" type="text" placeholder="Descripción (opcional)" aria-label="Descripción">
+      </div>
+      <p class="chip">¿Entre quiénes se divide?</p>
+      <div id="splitChecks" class="row"></div>
+      <div class="row">
+        <button id="addExpense">Agregar gasto</button>
+      </div>
+      <ul id="expenseList"></ul>
+      <p class="empty" id="expenseEmpty">Todavía no hay gastos.</p>
+    </section>
+
+    <section id="resultSection">
+      <h2>3. Resultado</h2>
+      <div class="row">
+        <button id="calcBtn">Calcular saldos</button>
+      </div>
+      <p id="total" class="chip"></p>
+      <h3>Saldos</h3>
+      <ul id="balances"></ul>
+      <h3>Cómo se saldan</h3>
+      <div id="settlements"></div>
+      <div class="share">
+        <button id="shareBtn" class="secondary">Copiar enlace para compartir</button>
+        <p id="shareMsg" class="chip"></p>
+      </div>
+    </section>
+  </main>
+  <footer>Prototipo del Laboratorio de Shiruna · OP-003</footer>
+  <script src="calc.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
