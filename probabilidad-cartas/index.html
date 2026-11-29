@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Probabilidad de cartas (TCG) — Laboratorio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Probabilidad de cartas</h1>
+    <p>Calculá la probabilidad de robar tus cartas clave en la mano inicial. Sirve para cualquier juego de cartas (Magic, Pokémon TCG, Yu-Gi-Oh!, Lorcana, etc.). Todo en el navegador.</p>
+  </header>
+  <main>
+    <section id="inputSection">
+      <h2>Datos del mazo</h2>
+      <div class="row">
+        <label>Tamaño del mazo (N)
+          <input id="N" type="number" min="1" step="1" placeholder="60" aria-label="Tamaño del mazo">
+        </label>
+        <label>Copias de la carta clave (K)
+          <input id="K" type="number" min="1" step="1" placeholder="4" aria-label="Copias de la carta clave">
+        </label>
+      </div>
+      <div class="row">
+        <label>Tamaño de la mano inicial (n)
+          <input id="n" type="number" min="1" step="1" placeholder="7" aria-label="Tamaño de la mano inicial">
+        </label>
+        <label>Al menos (k) copias
+          <input id="k" type="number" min="0" step="1" value="1" aria-label="Cantidad mínima de copias">
+        </label>
+      </div>
+      <div class="row">
+        <button id="calcBtn">Calcular</button>
+      </div>
+      <p class="error" id="errors" role="alert"></p>
+    </section>
+
+    <section id="resultSection">
+      <h2>Resultado</h2>
+      <div id="results" class="results">
+        <p class="empty" id="resultsEmpty">Ingresá los datos y calculá.</p>
+      </div>
+      <div class="share">
+        <button id="shareBtn" class="secondary">Copiar enlace</button>
+        <p id="shareMsg" class="chip"></p>
+      </div>
+    </section>
+  </main>
+  <footer>Prototipo del Laboratorio de Shiruna · OP-006</footer>
+  <script src="calc.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
