@@ -3,10 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dividí gastos en pareja o grupo, calculá quién le debe a quién y compartí el resultado por enlace. Sin cuentas ni instalar nada.">
   <title>Divisor de gastos compartidos — Laboratorio</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip" href="#calcBtn">Saltar al cálculo</a>
   <header>
     <h1>Divisor de gastos compartidos</h1>
     <p>Dividí gastos en pareja o grupo. Sin cuentas, sin instalar nada: todo en el navegador y se comparte por enlace.</p>
@@ -14,6 +16,7 @@
   <main>
     <section id="peopleSection">
       <h2>1. Personas</h2>
+      <p class="hint">Ejemplo cargado: Ana, Beto y Carla. Ana pagó $ 3.000 de cena para los tres. Calculá para ver los saldos.</p>
       <div class="row">
         <input id="personName" type="text" placeholder="Nombre" aria-label="Nombre de persona">
         <button id="addPerson">Agregar</button>
@@ -45,14 +48,14 @@
       <div class="row">
         <button id="calcBtn">Calcular saldos</button>
       </div>
-      <p id="total" class="chip"></p>
+      <p id="total" class="chip" aria-live="polite"></p>
       <h3>Saldos</h3>
-      <ul id="balances"></ul>
+      <ul id="balances" aria-live="polite"></ul>
       <h3>Cómo se saldan</h3>
-      <div id="settlements"></div>
+      <div id="settlements" aria-live="polite"></div>
       <div class="share">
         <button id="shareBtn" class="secondary">Copiar enlace para compartir</button>
-        <p id="shareMsg" class="chip"></p>
+        <p id="shareMsg" class="chip" aria-live="polite"></p>
       </div>
     </section>
   </main>

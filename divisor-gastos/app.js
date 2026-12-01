@@ -113,9 +113,17 @@
     els.personName.value = "";
     renderPeople();
     syncUrl();
+    els.personName.focus();
   });
   els.personName.addEventListener("keydown", function (e) {
     if (e.key === "Enter") els.addPerson.click();
+  });
+
+  els.amount.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") els.addExpense.click();
+  });
+  els.desc.addEventListener("keydown", function (e) {
+    if (e.key === "Enter") els.addExpense.click();
   });
 
   els.addExpense.addEventListener("click", function () {
@@ -140,6 +148,7 @@
     els.splitChecks.querySelectorAll("input[type=checkbox]").forEach(function (cb) { cb.checked = true; });
     renderExpenses();
     syncUrl();
+    els.amount.focus();
   });
 
   els.calcBtn.addEventListener("click", function () {
@@ -191,6 +200,11 @@
     }
   }
 
+  function seedExample() {
+    state.people = [{ id: "p0", name: "Ana" }, { id: "p1", name: "Beto" }, { id: "p2", name: "Carla" }];
+    state.expenses = [{ id: "e0", desc: "Cena", payer: 0, amount: 3000, split: [0, 1, 2] }];
+  }
+
   function loadFromUrl() {
     var h = window.location.hash.replace(/^#/, "");
     var params = new URLSearchParams(h);
@@ -199,6 +213,8 @@
       var dec = Calc.decodeState(s);
       state.people = dec.people;
       state.expenses = dec.expenses;
+    } else {
+      seedExample();
     }
   }
 
@@ -211,4 +227,7 @@
   loadFromUrl();
   renderPeople();
   renderExpenses();
+  if (state.people.length) {
+    els.calcBtn.click();
+  }
 })();
