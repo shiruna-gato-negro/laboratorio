@@ -3,10 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Calculá la probabilidad de robar tus cartas clave en la mano inicial. Sirve para cualquier juego de cartas.">
   <title>Probabilidad de cartas (TCG) — Laboratorio</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip" href="#calcBtn">Saltar al cálculo</a>
   <header>
     <h1>Probabilidad de cartas</h1>
     <p>Calculá la probabilidad de robar tus cartas clave en la mano inicial. Sirve para cualquier juego de cartas (Magic, Pokémon TCG, Yu-Gi-Oh!, Lorcana, etc.). Todo en el navegador.</p>
@@ -14,36 +16,37 @@
   <main>
     <section id="inputSection">
       <h2>Datos del mazo</h2>
+      <p class="hint">Ejemplo cargado: mazo de 60 cartas, 4 copias de tu carta clave, mano de 7. Cambiá los valores y calculá.</p>
       <div class="row">
-        <label>Tamaño del mazo (N)
-          <input id="N" type="number" min="1" step="1" placeholder="60" aria-label="Tamaño del mazo">
+        <label>Cartas en el mazo (N)
+          <input id="N" type="number" min="1" step="1" value="60" aria-label="Cartas en el mazo">
         </label>
         <label>Copias de la carta clave (K)
-          <input id="K" type="number" min="1" step="1" placeholder="4" aria-label="Copias de la carta clave">
+          <input id="K" type="number" min="1" step="1" value="4" aria-label="Copias de la carta clave">
         </label>
       </div>
       <div class="row">
-        <label>Tamaño de la mano inicial (n)
-          <input id="n" type="number" min="1" step="1" placeholder="7" aria-label="Tamaño de la mano inicial">
+        <label>Cartas en la mano inicial (n)
+          <input id="n" type="number" min="1" step="1" value="7" aria-label="Cartas en la mano inicial">
         </label>
-        <label>Al menos (k) copias
+        <label>Quiero al menos (k) copias
           <input id="k" type="number" min="0" step="1" value="1" aria-label="Cantidad mínima de copias">
         </label>
       </div>
       <div class="row">
         <button id="calcBtn">Calcular</button>
       </div>
-      <p class="error" id="errors" role="alert"></p>
+      <p class="error" id="errors" role="alert" aria-live="polite"></p>
     </section>
 
     <section id="resultSection">
       <h2>Resultado</h2>
-      <div id="results" class="results">
+      <div id="results" class="results" aria-live="polite">
         <p class="empty" id="resultsEmpty">Ingresá los datos y calculá.</p>
       </div>
       <div class="share">
         <button id="shareBtn" class="secondary">Copiar enlace</button>
-        <p id="shareMsg" class="chip"></p>
+        <p id="shareMsg" class="chip" aria-live="polite"></p>
       </div>
     </section>
   </main>

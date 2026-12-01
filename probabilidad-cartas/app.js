@@ -126,4 +126,8 @@
   });
 
   loadFromUrl();
+  // Ejemplo cargado al abrir: si hay datos (por defecto o por URL), calculamos de una.
+  if (els.N.value && els.K.value && els.n.value) {
+    calculate();
+  }
 })();
